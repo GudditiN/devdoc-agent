@@ -1,0 +1,36 @@
+{
+  "name": "devops-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slack-triggered DevOps assistant that runs Claude Code on your Mac and DMs you findings and a suggested reply.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "doctor": "tsx src/scripts/doctor.ts",
+    "devops": "LOG_LEVEL=${LOG_LEVEL:-error} tsx src/scripts/local.ts",
+    "dry-run": "LOG_LEVEL=${LOG_LEVEL:-warn} tsx src/scripts/dry-run.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "agent": "./scripts/devops.command"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.335",
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@slack/bolt": "^5.1.0",
+    "@slack/types": "^3.3.1",
+    "@slack/web-api": "^8.5.0",
+    "pino": "^10.4.0",
+    "tsx": "^4.23.15",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

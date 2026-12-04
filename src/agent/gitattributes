@@ -1,0 +1,10 @@
+# Loaded for the agent's git commands: env files show as binary, so diffs never print their values.
+.env -diff
+.env.* -diff
+.env-* -diff
+.env_* -diff
+.envrc -diff
+.dev.vars -diff
+*.env -diff
+*.env.* -diff
+*.tfvars -diff

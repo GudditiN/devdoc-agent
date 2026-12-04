@@ -1,0 +1,45 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+infra/cdk.out/
+infra/cdk.context.json
+
+# Secrets and keys: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Your own settings and notes (the *.example files are committed instead)
+config.yaml
+config/examples.md
+config/project-context/
+
+# Local data and logs
+data/
+*.db
+*.db-*
+*.log
+
+# Editor and system files
+.DS_Store
+*.swp
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Read-only copy of another project
+reference/
+
+# Local only: personal notes and leftovers
+plan.md
+startup.md
+launchd/
+scripts/install-service.sh
+slack-app-manifest.json
