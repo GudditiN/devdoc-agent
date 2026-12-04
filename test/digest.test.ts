@@ -40,7 +40,7 @@ test("a command brings its conversation to Claude", async () => {
     owner: { dm: async () => "1", update: async () => undefined },
     approvals: { request: async () => false },
     runner: (async (r: RunRequest<unknown>) => (runs.push(r), { result: { answer: "ok", project: null, env: null, proposed_change: null }, costUsd: 0 })) as Runner,
-    read: async () => ({ who: "me", where: "#ops", context: "Ravi: api returns 502" }),
+    read: async () => ({ who: "me", where: "#ops", context: "Nilo: api returns 502" }),
     credentials: async () => [], postAsOwner: async () => undefined,
   });
   await flow.ask({ channel: "C1", channelType: "channel", user: ME, text: "!note next steps", ts: "6.0", direct: true, refer: true });
@@ -50,8 +50,8 @@ test("a command brings its conversation to Claude", async () => {
 test("the digest lists unanswered asks once a day and drops answered ones", async () => {
   const store = new Store(":memory:");
   const item = (ts: string, who: string) => ({ incoming: { channel: "C1", channelType: "channel", user: "U2", text: `<@${ME}> check <!channel> qa`, ts }, who, where: "#ops" });
-  store.addPending("a", item("1796290000.1", "Ravi"));
-  store.addPending("b", item("1796290001.1", "Sonu"));
+  store.addPending("a", item("1796290000.1", "Nilo"));
+  store.addPending("b", item("1796290001.1", "Quinn"));
   const dms: string[] = [];
   let now = new Date("2026-12-03T17:00:00Z");
   const digest = new Digest({ config, store, replied: async (i) => i.ts === "1796290001.1", dm: async (t) => dms.push(t), post: async () => assert.fail("no channel set"), now: () => now });
@@ -61,8 +61,8 @@ test("the digest lists unanswered asks once a day and drops answered ones", asyn
   await digest.tick();
   await digest.tick();
   assert.equal(dms.length, 1);
-  assert.match(dms[0]!, /Waiting for your reply \(1\)[\s\S]*Ravi/);
-  assert.doesNotMatch(dms[0]!, /Sonu|<!channel>/);
+  assert.match(dms[0]!, /Waiting for your reply \(1\)[\s\S]*Nilo/);
+  assert.doesNotMatch(dms[0]!, /Quinn|<!channel>/);
 });
 
 test("GitHub issues can be read", () => {
@@ -109,12 +109,12 @@ test("today shows what came in today and what is older", async () => {
   const store = new Store(":memory:");
   const now = new Date("2026-12-03T12:00:00Z");
   const add = (key: string, at: string, who: string) => store.addPending(key, { incoming: { channel: "C1", channelType: "channel", user: "U2", text: "help", ts: `${Date.parse(at) / 1000}.0` }, who, where: "#ops" });
-  add("a", "2026-12-03T09:00:00Z", "Ravi");
-  add("b", "2026-12-03T10:00:00Z", "Sonu");
-  add("c", "2026-12-01T10:00:00Z", "Meera");
+  add("a", "2026-12-03T09:00:00Z", "Nilo");
+  add("b", "2026-12-03T10:00:00Z", "Quinn");
+  add("c", "2026-12-01T10:00:00Z", "Orla");
   store.donePending("b");
   const text = await new Digest({ config, store, replied: async () => false, dm: async () => 0, post: async () => 0, now: () => now }).today();
-  assert.match(text, /2 messages are waiting[\s\S]*From today \(1\)[\s\S]*Ravi[\s\S]*From earlier \(1\)[\s\S]*Meera[\s\S]*Answered\*\nSonu/);
+  assert.match(text, /2 messages are waiting[\s\S]*From today \(1\)[\s\S]*Nilo[\s\S]*From earlier \(1\)[\s\S]*Orla[\s\S]*Answered\*\nQuinn/);
 });
 
 test("today finds tags it missed, and what you did", async () => {
@@ -122,7 +122,7 @@ test("today finds tags it missed, and what you did", async () => {
   const now = new Date();
   const ts = `${Math.floor(now.getTime() / 1000)}.000100`;
   const date = now.toISOString().slice(0, 10);
-  const match = (user: string, text: string) => ({ ts, user, username: "ravi", text, permalink: "https://x.slack.com/p1", channel: { id: "C1", name: "ops" } });
+  const match = (user: string, text: string) => ({ ts, user, username: "nilo", text, permalink: "https://x.slack.com/p1", channel: { id: "C1", name: "ops" } });
   const user = { search: { messages: async ({ query }: { query: string }) => ({ messages: { matches: query.startsWith("from:") ? [match(ME, "restarted qa"), match(ME, "@devops today")] : [match("U2", `<@${ME}> qa is down again`)] } }) } } as never;
   await scanTags(user, store, config, 7, now);
   assert.equal(store.openPending(7).length, 1);
@@ -160,7 +160,7 @@ test("the summary can be published as a note, word for word, only after you appr
   const asked: string[] = [];
   let ok = false;
   let runs = 0;
-  const next = Array.from({ length: 9 }, (_, i) => ({ action: `step ${i}`, who: "Priya", urgent: false, url: "https://evil.example/x" }));
+  const next = Array.from({ length: 9 }, (_, i) => ({ action: `step ${i}`, who: "Tavi", urgent: false, url: "https://evil.example/x" }));
   const flow = new Flow({
     config, store, caps: new Caps(store, config),
     owner: { dm: async () => "1", update: async () => undefined },
@@ -233,7 +233,7 @@ test("the first start of the day lists what is waiting and drafts only unchecked
   const on = testConfig({ digest: { on_start: true, draft_on_start: 2 } });
   const store = new Store(":memory:");
   const now = Math.floor(Date.now() / 1000);
-  const item = (n: number) => ({ incoming: { channel: "C1", channelType: "channel", user: "U2", text: `<@${ME}> q${n}`, ts: `${now - 100 + n}.000100` }, who: "Ravi", where: "#ops" });
+  const item = (n: number) => ({ incoming: { channel: "C1", channelType: "channel", user: "U2", text: `<@${ME}> q${n}`, ts: `${now - 100 + n}.000100` }, who: "Nilo", where: "#ops" });
   for (const n of [1, 2, 3, 4, 5]) store.addPending(`C1:${item(n).incoming.ts}`, item(n));
   store.claimMessage(`C1:${item(5).incoming.ts}`);
   const sent: string[] = [];

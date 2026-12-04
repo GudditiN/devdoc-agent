@@ -86,7 +86,7 @@ test("your agent channel is answered only while you are alone in it", async () =
 });
 
 test("the summary is a briefing and only links it was given", () => {
-  const step = (url: string | null) => ({ action: "Reply to Priya about <!channel> pricing", who: "Priya", urgent: true, url });
+  const step = (url: string | null) => ({ action: "Reply to Tavi about <!channel> pricing", who: "Tavi", urgent: true, url });
   const pr = "https://github.com/o/infra/pull/92";
   const r = summaryReport(
     { headline: "Busy day", topics: [{ area: "Billing UAT", status: "done", text: "Shared the plan.", url: pr }], next: [step(pr), step("https://x.slack.com/archives/EVIL/p2"), step("https://evil.example/a")], others: [] },
@@ -113,7 +113,7 @@ test("Slack search is for your own questions and hides excluded places and keys"
   const base = { stage: "check" as const, cwd: "/tmp", writeRoot: null, conversation: "" };
   assert.equal(classify("mcp__slack__search", { query: "x" }, guardContext(testConfig(), base)).kind, "deny");
   assert.equal(classify("mcp__slack__search", { query: "x" }, guardContext(testConfig(), { ...base, slackSearch: async () => "" })).kind, "allow");
-  const m = (id: string, text: string) => ({ ts: "1", user: "U2", username: "priya", text, channel: { id, name: "ops" } });
+  const m = (id: string, text: string) => ({ ts: "1", user: "U2", username: "tavi", text, channel: { id, name: "ops" } });
   const user = { search: { messages: async () => ({ messages: { matches: [m("C1", 'arn:aws:secretsmanager:us-east-1:1:secret:billing/x-abc and QWxhZGRpbjpvcGVuc2VzYW1lMTIzNDU2Nzg5MDEyMzQ1Njc4OTA='), m("C0RANDOM", "hidden place"), m("D0BOT", "agent dm")] } }) } } as never;
   const out = await slackSearch(user, testConfig(), async () => ["D0BOT"])("x");
   assert.match(out, /secret:billing\/x-abc/);

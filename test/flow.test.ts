@@ -35,7 +35,7 @@ function setup(over: Record<string, unknown> = {}, result: object = {}) {
   const flow = new Flow({
     config, store, caps, owner, runner,
     approvals: { request: async () => false },
-    read: async () => ({ who: "Ravi", where: "#ops", context: "Ravi: qa down?" }),
+    read: async () => ({ who: "Nilo", where: "#ops", context: "Nilo: qa down?" }),
     credentials: async () => [],
     postAsOwner: async (_i, t) => void sent.push(t),
     worktree: async () => "/tmp/tree",
@@ -73,7 +73,7 @@ test("skip sends nothing; the cap DMs the raw message without a run", async () =
   const capped = setup({ budget: { daily_max_checks: 0 } });
   await capped.flow.receive(incoming());
   assert.equal(capped.runs.length, 0);
-  assert.match(capped.dms[0]!, /limit reached.*Ravi[\s\S]*qa down/);
+  assert.match(capped.dms[0]!, /limit reached.*Nilo[\s\S]*qa down/);
 });
 
 test("pause queues and resume runs", async () => {
@@ -193,12 +193,12 @@ function changing(answers: boolean[], over: { ok?: boolean | null; prFails?: boo
   const store = new Store(":memory:");
   const dms: string[] = [], asked: string[] = [], did: string[] = [], runs: RunRequest<unknown>[] = [], cards: string[] = [];
   const runner = (async (r: RunRequest<unknown>) => (runs.push(r), { costUsd: 0, result: r.stage === "check"
-    ? { skip: false, findings: "Dana wants FOO", suggested_reply: "which env?", answer: "On it.", start_change: true, project: "shop", env: "qa", proposed_change: "add FOO to the stack" }
+    ? { skip: false, findings: "Vesna wants FOO", suggested_reply: "which env?", answer: "On it.", start_change: true, project: "shop", env: "qa", proposed_change: "add FOO to the stack" }
     : { summary: "Added FOO.", links: [], suggested_reply: "", commit_message: "Add FOO\n\nCo-Authored-By: Claude <noreply@anthropic.com>" } })) as Runner;
   const flow = new Flow({ config, store, caps: new Caps(store, config), runner,
     owner: { dm: async (t: string, b?: unknown) => (dms.push(t), cards.push(JSON.stringify(b)), `ts${dms.length}`), update: async () => undefined },
     approvals: { request: async (r) => (asked.push(`${r.reason}\n${r.detail}`), answers.shift() ?? false) },
-    read: async () => ({ who: "Dana", where: "a group DM", context: "Dana: add FOO" }), credentials: async () => [], postAsOwner: async () => undefined, worktree: async () => "/tmp/tree",
+    read: async () => ({ who: "Vesna", where: "a group DM", context: "Vesna: add FOO" }), credentials: async () => [], postAsOwner: async () => undefined, worktree: async () => "/tmp/tree",
     commits: {
       changed: async () => ["lib/a.ts"], build: async () => ({ ok: over.ok === undefined ? true : over.ok, note: "build note" }), stage: async () => "+FOO", identity: async () => "Me <me@x.dev>",
       commit: async (_d, m) => (did.push(`commit:${m}`), "abc123"), base: async () => "main", push: async () => void did.push("push"),
@@ -234,10 +234,10 @@ test("the next message knows what was just discussed, and thread replies carry t
   const s = changing([]);
   await s.flow.receive({ channel: "G1", channelType: "mpim", user: "U2", text: `<@${ME}> add FOO`, ts: "5" });
   await s.flow.ask(typed("6", "what was that about?"));
-  assert.match(s.runs[1]!.task, /alert: Dana in a group DM/);
+  assert.match(s.runs[1]!.task, /alert: Vesna in a group DM/);
   await s.flow.started;
   await s.flow.ask(typed("7", "do this one", "ts1"));
-  assert.match(s.runs.findLast((r) => r.stage === "check")!.task, /replying to this, from Dana[\s\S]*Change you proposed/);
+  assert.match(s.runs.findLast((r) => r.stage === "check")!.task, /replying to this, from Vesna[\s\S]*Change you proposed/);
 });
 
 test("push and pull request are each asked for, and progress is reported if a step fails", async () => {
