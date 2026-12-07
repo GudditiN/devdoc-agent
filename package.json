@@ -1,6 +1,6 @@
 {
   "name": "devops-agent",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "description": "Slack-triggered DevOps assistant that runs Claude Code on your Mac and DMs you findings and a suggested reply.",

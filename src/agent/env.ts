@@ -25,7 +25,7 @@ export function agentEnv(oauthToken?: string, base: NodeJS.ProcessEnv = process.
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "core.attributesFile",
     GIT_CONFIG_VALUE_0: ATTRIBUTES,
-    CLAUDE_AGENT_SDK_CLIENT_APP: "devops-agent/0.1.0",
+    CLAUDE_AGENT_SDK_CLIENT_APP: "devops-agent/1.0.0",
     ...(oauthToken ? { CLAUDE_CODE_OAUTH_TOKEN: oauthToken } : {}),
   };
 }
