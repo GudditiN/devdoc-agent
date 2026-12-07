@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1130" viewBox="0 0 1800 1130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ah1b2540" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1b2540"/></marker>
+<marker id="ahc0392b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker>
+<marker id="ah2e8b57" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e8b57"/></marker>
+<marker id="ah611f69" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#611f69"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#f2efe7"/></linearGradient></defs>
+<rect width="1800" height="1130" fill="url(#bg)"/>
+<text x="900" y="56" font-size="32" font-weight="800" fill="#1b2540" text-anchor="middle">devops-agent: architecture</text>
+<text x="900" y="84" font-size="15" font-weight="400" fill="#5b6478" text-anchor="middle">A Slack-triggered DevOps assistant that runs your own Claude Code on your Mac. It investigates read-only and does nothing without your click.</text>
+<rect x="40" y="120" width="270" height="450" rx="18" fill="#f6eef7" stroke="#611f69" stroke-width="2.5" />
+<path d="M40 138 a18 18 0 0 1 18 -18 h234 a18 18 0 0 1 18 18 v38 h-270 z" fill="#611f69"/>
+<circle cx="68" cy="148" r="14" fill="#fff"/>
+<text x="68" y="154" font-size="16" font-weight="700" fill="#611f69" text-anchor="middle">1</text>
+<text x="92" y="146" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Slack</text>
+<text x="92" y="165" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">Your workspace</text>
+<text x="60" y="202" font-size="12" font-weight="700" fill="#611f69" text-anchor="start">What starts a check</text>
+<rect x="60" y="216" width="230" height="28" rx="14.0" fill="#8a3d94" stroke="#8a3d94" stroke-width="0" />
+<text x="175.0" y="234.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">@mention of you</text>
+<rect x="60" y="256" width="230" height="28" rx="14.0" fill="#8a3d94" stroke="#8a3d94" stroke-width="0" />
+<text x="175.0" y="274.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">Keywords (e.g. alex)</text>
+<rect x="60" y="296" width="230" height="28" rx="14.0" fill="#8a3d94" stroke="#8a3d94" stroke-width="0" />
+<text x="175.0" y="314.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">On-call user groups</text>
+<rect x="60" y="336" width="230" height="28" rx="14.0" fill="#8a3d94" stroke="#8a3d94" stroke-width="0" />
+<text x="175.0" y="354.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">DM or !ask / !note</text>
+<rect x="60" y="376" width="230" height="28" rx="14.0" fill="#8a3d94" stroke="#8a3d94" stroke-width="0" />
+<text x="175.0" y="394.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">@devops today · pending</text>
+<rect x="60" y="432" width="230" height="110" rx="10" fill="#fff" stroke="#d9c3dc" stroke-width="1.5" />
+<text x="74" y="454" font-size="13.5" font-weight="700" fill="#611f69" text-anchor="start">Reads as you</text>
+<text x="74" y="473" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">User token (xoxp-) over</text>
+<text x="74" y="490" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Socket Mode: sees every</text>
+<text x="74" y="507" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">channel and DM you are in.</text>
+<text x="74" y="524" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">No channel invites needed.</text>
+<rect x="360" y="120" width="430" height="450" rx="18" fill="#edf2fd" stroke="#2b5fd9" stroke-width="2.5" />
+<path d="M360 138 a18 18 0 0 1 18 -18 h394 a18 18 0 0 1 18 18 v38 h-430 z" fill="#2b5fd9"/>
+<circle cx="388" cy="148" r="14" fill="#fff"/>
+<text x="388" y="154" font-size="16" font-weight="700" fill="#2b5fd9" text-anchor="middle">2</text>
+<text x="412" y="146" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Agent on your Mac</text>
+<text x="412" y="165" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">Node 22 · TypeScript · launchd service</text>
+<rect x="380" y="192" width="390" height="58" rx="10" fill="#fff" stroke="#bccaee" stroke-width="1.5" />
+<text x="394" y="214" font-size="13.5" font-weight="700" fill="#2b5fd9" text-anchor="start">Slack listener (Bolt)</text>
+<text x="394" y="233" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Events, buttons, commands, catch-up after sleep</text>
+<rect x="380" y="266" width="390" height="58" rx="10" fill="#fff" stroke="#bccaee" stroke-width="1.5" />
+<text x="394" y="288" font-size="13.5" font-weight="700" fill="#2b5fd9" text-anchor="start">Filter</text>
+<text x="394" y="307" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Excluded channels / people · bots · min length · quiet hours</text>
+<rect x="380" y="340" width="390" height="58" rx="10" fill="#fff" stroke="#bccaee" stroke-width="1.5" />
+<text x="394" y="362" font-size="13.5" font-weight="700" fill="#2b5fd9" text-anchor="start">Caps</text>
+<text x="394" y="381" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Daily checks · plan usage stops at 70% (5h) / 80% (week)</text>
+<rect x="380" y="414" width="390" height="76" rx="10" fill="#fff" stroke="#bccaee" stroke-width="1.5" />
+<text x="394" y="436" font-size="13.5" font-weight="700" fill="#2b5fd9" text-anchor="start">Flow: build the prompt</text>
+<text x="394" y="455" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Thread, up to 3 linked messages, last 6 exchanges,</text>
+<text x="394" y="472" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">house rules, reply examples, project context, projects map</text>
+<rect x="380" y="506" width="390" height="52" rx="10" fill="#fff" stroke="#bccaee" stroke-width="1.5" />
+<text x="394" y="528" font-size="13.5" font-weight="700" fill="#2b5fd9" text-anchor="start">State and schedule</text>
+<text x="394" y="547" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">SQLite · digest · standup · approvals · redaction</text>
+<path d="M575.0 250 v14" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<path d="M575.0 324 v14" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<path d="M575.0 398 v14" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<path d="M575.0 490 v14" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<rect x="840" y="120" width="330" height="450" rx="18" fill="#fcf1ec" stroke="#d97757" stroke-width="2.5" />
+<path d="M840 138 a18 18 0 0 1 18 -18 h294 a18 18 0 0 1 18 18 v38 h-330 z" fill="#d97757"/>
+<circle cx="868" cy="148" r="14" fill="#fff"/>
+<text x="868" y="154" font-size="16" font-weight="700" fill="#d97757" text-anchor="middle">3</text>
+<text x="892" y="146" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Claude Code</text>
+<text x="892" y="165" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">Your install · your plan · no API key</text>
+<rect x="860" y="192" width="290" height="84" rx="10" fill="#fff" stroke="#f0cfc2" stroke-width="1.5" />
+<text x="874" y="214" font-size="13.5" font-weight="700" fill="#b4532f" text-anchor="start">Clean environment</text>
+<text x="874" y="233" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">No Slack, Jira or API tokens. No user</text>
+<text x="874" y="250" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">settings, plugins or other MCP servers.</text>
+<text x="874" y="267" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Opus is never used.</text>
+<rect x="860" y="282" width="290" height="52" rx="10" fill="#fff" stroke="#f0cfc2" stroke-width="1.5" />
+<text x="874" y="304" font-size="13.5" font-weight="700" fill="#b4532f" text-anchor="start">Two kinds of run</text>
+<text x="874" y="323" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Investigate (read-only)  ·  Change (worktree)</text>
+<rect x="860" y="352" width="290" height="200" rx="14" fill="#fdecea" stroke="#c0392b" stroke-width="2.5" />
+<text x="1005" y="378" font-size="14.5" font-weight="800" fill="#c0392b" text-anchor="middle">GUARD  (PreToolUse hook)</text>
+<text x="1005" y="396" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">src/agent/guard.ts + bash.ts · default deny</text>
+<rect x="880" y="412" width="250" height="30" rx="15.0" fill="#2e8b57" stroke="#2e8b57" stroke-width="0" />
+<text x="1005.0" y="431.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">ALLOW  plain read-only commands</text>
+<rect x="880" y="450" width="250" height="30" rx="15.0" fill="#d49a1a" stroke="#d49a1a" stroke-width="0" />
+<text x="1005.0" y="469.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">ASK YOU  edits, commit, push, PR</text>
+<rect x="880" y="488" width="250" height="30" rx="15.0" fill="#c0392b" stroke="#c0392b" stroke-width="0" />
+<text x="1005.0" y="507.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">DENY  deploys, deletes, secrets</text>
+<text x="1005" y="540" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">No pipes, redirects or substitutions</text>
+<rect x="1220" y="120" width="540" height="450" rx="18" fill="#eef7f1" stroke="#2e8b57" stroke-width="2.5" />
+<path d="M1220 138 a18 18 0 0 1 18 -18 h504 a18 18 0 0 1 18 18 v38 h-540 z" fill="#2e8b57"/>
+<circle cx="1248" cy="148" r="14" fill="#fff"/>
+<text x="1248" y="154" font-size="16" font-weight="700" fill="#2e8b57" text-anchor="middle">4</text>
+<text x="1272" y="146" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Connected sources</text>
+<text x="1272" y="165" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">Only what the guard allowed, output redacted</text>
+<rect x="1240" y="192" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1254" y="214" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">AWS (read-only)</text>
+<text x="1254" y="233" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Read-only role agent-ro-*</text>
+<text x="1254" y="250" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">(IAM enforced) or your own</text>
+<text x="1254" y="267" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">profiles, run by agent code.</text>
+<rect x="1500" y="192" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1514" y="214" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">Git repositories</text>
+<text x="1514" y="233" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Local checkouts, read-only.</text>
+<text x="1514" y="250" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Env and .tfvars: names only,</text>
+<text x="1514" y="267" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">never values.</text>
+<rect x="1240" y="302" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1254" y="324" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">GitHub (gh)</text>
+<text x="1254" y="343" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Pull requests, reviews, CI runs,</text>
+<text x="1254" y="360" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">issues, deploy failures.</text>
+<text x="1254" y="377" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Your gh login.</text>
+<rect x="1500" y="302" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1514" y="324" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">Jira  (optional)</text>
+<text x="1514" y="343" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Search, dedupe, read tickets.</text>
+<text x="1514" y="360" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Token stays in the agent.</text>
+<text x="1514" y="377" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Writes: off, each approved.</text>
+<rect x="1240" y="412" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1254" y="434" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">Slack history</text>
+<text x="1254" y="453" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Search your own history,</text>
+<text x="1254" y="470" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">text attachments, linked</text>
+<text x="1254" y="487" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">messages.</text>
+<rect x="1500" y="412" width="250" height="96" rx="10" fill="#fff" stroke="#bfdcc9" stroke-width="1.5" />
+<text x="1514" y="434" font-size="13.5" font-weight="700" fill="#23704a" text-anchor="start">Notes MCP  (optional)</text>
+<text x="1514" y="453" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Shareable write-ups, expire</text>
+<text x="1514" y="470" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">in 30 days. Anyone with the</text>
+<text x="1514" y="487" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">link can read: off by default.</text>
+<text x="1490" y="542" font-size="12.5" font-weight="600" fill="#23704a" text-anchor="middle">Secrets are never repeated: you get a console link instead.</text>
+<path d="M310 345.0 H350" fill="none" stroke="#1b2540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1b2540)" />
+<path d="M790 345.0 H830" fill="none" stroke="#1b2540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1b2540)" />
+<path d="M1170 345.0 H1210" fill="none" stroke="#2e8b57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah2e8b57)" />
+<text x="1190" y="335.0" font-size="11" font-weight="700" fill="#2e8b57" text-anchor="middle">allow</text>
+<rect x="360" y="620" width="790" height="250" rx="18" fill="#f6eef7" stroke="#611f69" stroke-width="2.5" />
+<path d="M360 638 a18 18 0 0 1 18 -18 h754 a18 18 0 0 1 18 18 v38 h-790 z" fill="#611f69"/>
+<circle cx="388" cy="648" r="14" fill="#fff"/>
+<text x="388" y="654" font-size="16" font-weight="700" fill="#611f69" text-anchor="middle">5</text>
+<text x="412" y="646" font-size="17" font-weight="700" fill="#fff" text-anchor="start">You decide</text>
+<text x="412" y="665" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">A DM from devops-agent: findings and a suggested reply</text>
+<rect x="384" y="692" width="742" height="92" rx="10" fill="#fff" stroke="#d9c3dc" stroke-width="1.5" />
+<text x="400" y="716" font-size="13.5" font-weight="600" fill="#1b2540" text-anchor="start">Findings: 1 of 3 tasks running; health check fails since 14:02, right after the 13:58 deploy.</text>
+<text x="400" y="736" font-size="13.5" font-weight="400" fill="#5b6478" text-anchor="start">Suggested reply: “Looking at it: the 13:58 deploy broke /healthz.”</text>
+<text x="400" y="760" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Evidence and links from AWS, git, GitHub and Slack history. Nothing has been posted.</text>
+<rect x="384" y="802" width="150" height="36" rx="18.0" fill="#2e8b57" stroke="#2e8b57" stroke-width="0" />
+<text x="459.0" y="824.5" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Send as me</text>
+<rect x="546" y="802" width="110" height="36" rx="18.0" fill="#2b5fd9" stroke="#2b5fd9" stroke-width="0" />
+<text x="601.0" y="824.5" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Edit</text>
+<rect x="668" y="802" width="120" height="36" rx="18.0" fill="#7b8394" stroke="#7b8394" stroke-width="0" />
+<text x="728.0" y="824.5" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Discard</text>
+<rect x="800" y="802" width="110" height="36" rx="18.0" fill="#d97757" stroke="#d97757" stroke-width="0" />
+<text x="855.0" y="824.5" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Do it</text>
+<text x="926" y="825" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">No answer in 30 min = no.</text>
+<rect x="1190" y="620" width="570" height="250" rx="18" fill="#fcf1ec" stroke="#d97757" stroke-width="2.5" />
+<path d="M1190 638 a18 18 0 0 1 18 -18 h534 a18 18 0 0 1 18 18 v38 h-570 z" fill="#d97757"/>
+<circle cx="1218" cy="648" r="14" fill="#fff"/>
+<text x="1218" y="654" font-size="16" font-weight="700" fill="#d97757" text-anchor="middle">6</text>
+<text x="1242" y="646" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Do it: a change run</text>
+<text x="1242" y="665" font-size="12" font-weight="400" fill="#ffffffcc" text-anchor="start">Separate git worktree, never your own checkout</text>
+<rect x="1210" y="700" width="98" height="66" rx="10" fill="#fff" stroke="#f0cfc2" stroke-width="2" />
+<text x="1259.0" y="728" font-size="14" font-weight="700" fill="#b4532f" text-anchor="middle">Edit</text>
+<text x="1259.0" y="748" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">in worktree</text>
+<path d="M1308 733 h8" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<rect x="1316" y="700" width="98" height="66" rx="10" fill="#fff" stroke="#f0cfc2" stroke-width="2" />
+<text x="1365.0" y="728" font-size="14" font-weight="700" fill="#b4532f" text-anchor="middle">Build</text>
+<text x="1365.0" y="748" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">tsc check</text>
+<path d="M1414 733 h8" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<rect x="1422" y="700" width="98" height="66" rx="10" fill="#fff7e0" stroke="#d49a1a" stroke-width="2" />
+<text x="1471.0" y="728" font-size="14" font-weight="700" fill="#8a5d00" text-anchor="middle">Approve</text>
+<text x="1471.0" y="748" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">commit</text>
+<path d="M1520 733 h8" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<rect x="1528" y="700" width="98" height="66" rx="10" fill="#fff7e0" stroke="#d49a1a" stroke-width="2" />
+<text x="1577.0" y="728" font-size="14" font-weight="700" fill="#8a5d00" text-anchor="middle">Approve</text>
+<text x="1577.0" y="748" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">push</text>
+<path d="M1626 733 h8" fill="none" stroke="#5b6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah5b6478)" />
+<rect x="1634" y="700" width="98" height="66" rx="10" fill="#fff7e0" stroke="#d49a1a" stroke-width="2" />
+<text x="1683.0" y="728" font-size="14" font-weight="700" fill="#8a5d00" text-anchor="middle">Approve</text>
+<text x="1683.0" y="748" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">open PR</text>
+<rect x="1210" y="784" width="530" height="36" rx="10" fill="#fff" stroke="#f0cfc2" stroke-width="1.5" />
+<text x="1475" y="807" font-size="12.5" font-weight="600" fill="#b4532f" text-anchor="middle">Every edit, commit, push and PR arrives as Approve / Deny with its full diff</text>
+<rect x="1210" y="828" width="200" height="30" rx="15.0" fill="#24292f" stroke="#24292f" stroke-width="0" />
+<text x="1310.0" y="847.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">GitHub: branch + pull request</text>
+<rect x="1424" y="828" width="316" height="30" rx="15.0" fill="#c0392b" stroke="#c0392b" stroke-width="0" />
+<text x="1582.0" y="847.5" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle">NEVER DEPLOYS (cdk, terraform, sam)</text>
+<path d="M1005 570 V616" fill="none" stroke="#1b2540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1b2540)" />
+<text x="1015" y="600" font-size="11.5" font-weight="600" fill="#5b6478" text-anchor="start">findings + suggested reply</text>
+<path d="M1150 745 H1180" fill="none" stroke="#d97757" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahd97757)" />
+<text x="1166" y="732" font-size="11" font-weight="700" fill="#b4532f" text-anchor="middle">Do it</text>
+<path d="M360 745 H175 V574" fill="none" stroke="#611f69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah611f69)" />
+<text x="185" y="770" font-size="11.5" font-weight="600" fill="#611f69" text-anchor="start">Send as me posts the reply</text>
+<text x="185" y="787" font-size="11.5" font-weight="600" fill="#611f69" text-anchor="start">under your name, in the thread</text>
+<text x="40" y="913" font-size="15" font-weight="800" fill="#1b2540" text-anchor="start">Guarantees</text>
+<rect x="40" y="927" width="410" height="92" rx="12" fill="#fff" stroke="#2e8b57" stroke-width="2" />
+<rect x="40" y="927" width="8" height="92" rx="4" fill="#2e8b57"/>
+<text x="64" y="953" font-size="14.5" font-weight="700" fill="#2e8b57" text-anchor="start">Read-only by default</text>
+<text x="64" y="973" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Investigations can change nothing. AWS, git and GitHub</text>
+<text x="64" y="990" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">reads only, through an allow-list.</text>
+<rect x="470" y="927" width="410" height="92" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2" />
+<rect x="470" y="927" width="8" height="92" rx="4" fill="#c0392b"/>
+<text x="494" y="953" font-size="14.5" font-weight="700" fill="#c0392b" text-anchor="start">Default deny</text>
+<text x="494" y="973" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Unknown tool, command or path is refused. Every rule has</text>
+<text x="494" y="990" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">a test in test/guard.test.ts.</text>
+<rect x="900" y="927" width="410" height="92" rx="12" fill="#fff" stroke="#d49a1a" stroke-width="2" />
+<rect x="900" y="927" width="8" height="92" rx="4" fill="#d49a1a"/>
+<text x="924" y="953" font-size="14.5" font-weight="700" fill="#d49a1a" text-anchor="start">Approvals are yours</text>
+<text x="924" y="973" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Only your click counts. Anything too long to show in full</text>
+<text x="924" y="990" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">is refused.</text>
+<rect x="1330" y="927" width="410" height="92" rx="12" fill="#fff" stroke="#2b5fd9" stroke-width="2" />
+<rect x="1330" y="927" width="8" height="92" rx="4" fill="#2b5fd9"/>
+<text x="1354" y="953" font-size="14.5" font-weight="700" fill="#2b5fd9" text-anchor="start">No tokens to Claude</text>
+<text x="1354" y="973" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">Slack, Jira and AWS keys stay in the agent process. No</text>
+<text x="1354" y="990" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">ANTHROPIC_API_KEY, ever.</text>
+<text x="900" y="1053" font-size="12.5" font-weight="400" fill="#5b6478" text-anchor="middle">Also optional: daily digest of tags waiting on you · standup · today / pending / summary · notes · image uploads to S3 after you press Upload · Jira ticket proposals</text>
+</svg>

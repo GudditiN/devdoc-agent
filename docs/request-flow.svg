@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2250" viewBox="0 0 2000 2250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#f2efe7"/></linearGradient>
+<marker id="m1b2540" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1b2540"/></marker>
+<marker id="mc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker>
+<marker id="m2e8b57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e8b57"/></marker>
+<marker id="m611f69" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#611f69"/></marker>
+<marker id="m2b5fd9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b5fd9"/></marker>
+<marker id="md97757" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97757"/></marker>
+<marker id="md49a1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d49a1a"/></marker>
+<marker id="m7b8394" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b8394"/></marker>
+</defs>
+<rect width="2000" height="2250" fill="url(#bg)"/>
+<text x="1000.0" y="52" font-size="32" font-weight="800" fill="#1b2540" text-anchor="middle">devops-agent: how a request flows</text>
+<text x="1000.0" y="80" font-size="15" font-weight="400" fill="#5b6478" text-anchor="middle">From a teammate's tag to your decision, and on to an approved change. Read top to bottom.</text>
+<rect x="20" y="182" width="1960" height="556" rx="14" fill="#f6eef7" opacity="0.65"/>
+<rect x="20" y="182" width="14" height="556" rx="7" fill="#611f69"/>
+<text x="48" y="204" font-size="13" font-weight="800" fill="#611f69" text-anchor="start">1  TRIGGER AND FILTER</text>
+<rect x="20" y="720" width="1960" height="532" rx="14" fill="#fcf1ec" opacity="0.65"/>
+<rect x="20" y="720" width="14" height="532" rx="7" fill="#d97757"/>
+<text x="48" y="742" font-size="13" font-weight="800" fill="#d97757" text-anchor="start">2  INVESTIGATE (READ-ONLY)</text>
+<rect x="20" y="1234" width="1960" height="354" rx="14" fill="#fdf5e1" opacity="0.65"/>
+<rect x="20" y="1234" width="14" height="354" rx="7" fill="#d49a1a"/>
+<text x="48" y="1256" font-size="13" font-weight="800" fill="#d49a1a" text-anchor="start">3  YOU DECIDE</text>
+<rect x="20" y="1570" width="1960" height="560" rx="14" fill="#fdecea" opacity="0.65"/>
+<rect x="20" y="1570" width="14" height="560" rx="7" fill="#c0392b"/>
+<text x="48" y="1592" font-size="13" font-weight="800" fill="#c0392b" text-anchor="start">4  DO IT: AN APPROVED CHANGE</text>
+<line x1="330" y1="164" x2="330" y2="2140" stroke="#611f69" stroke-width="2" stroke-dasharray="3 7" opacity="0.55"/>
+<rect x="195" y="102" width="270" height="58" rx="14" fill="#611f69"/>
+<text x="330" y="129" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Slack</text>
+<text x="330" y="148" font-size="11.5" font-weight="400" fill="#ffffffcc" text-anchor="middle">teammate or you</text>
+<line x1="720" y1="164" x2="720" y2="2140" stroke="#2b5fd9" stroke-width="2" stroke-dasharray="3 7" opacity="0.55"/>
+<rect x="585" y="102" width="270" height="58" rx="14" fill="#2b5fd9"/>
+<text x="720" y="129" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Agent on your Mac</text>
+<text x="720" y="148" font-size="11.5" font-weight="400" fill="#ffffffcc" text-anchor="middle">listener · filter · flow</text>
+<line x1="1100" y1="164" x2="1100" y2="2140" stroke="#d97757" stroke-width="2" stroke-dasharray="3 7" opacity="0.55"/>
+<rect x="965" y="102" width="270" height="58" rx="14" fill="#d97757"/>
+<text x="1100" y="129" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Claude Code</text>
+<text x="1100" y="148" font-size="11.5" font-weight="400" fill="#ffffffcc" text-anchor="middle">clean env, your plan</text>
+<line x1="1500" y1="164" x2="1500" y2="2140" stroke="#2e8b57" stroke-width="2" stroke-dasharray="3 7" opacity="0.55"/>
+<rect x="1365" y="102" width="270" height="58" rx="14" fill="#2e8b57"/>
+<text x="1500" y="129" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Guard + sources</text>
+<text x="1500" y="148" font-size="11.5" font-weight="400" fill="#ffffffcc" text-anchor="middle">guard.ts · AWS · git · gh · Jira</text>
+<line x1="1830" y1="164" x2="1830" y2="2140" stroke="#d49a1a" stroke-width="2" stroke-dasharray="3 7" opacity="0.55"/>
+<rect x="1695" y="102" width="270" height="58" rx="14" fill="#d49a1a"/>
+<text x="1830" y="129" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">You</text>
+<text x="1830" y="148" font-size="11.5" font-weight="400" fill="#ffffffcc" text-anchor="middle">DM with devops-agent</text>
+<line x1="336" y1="230" x2="716" y2="230" stroke="#611f69" stroke-width="2.4" marker-end="url(#m611f69)" />
+<text x="525.0" y="221" font-size="12.5" font-weight="700" fill="#611f69" text-anchor="middle">Message event (Socket Mode, your user token)</text>
+<text x="525.0" y="247" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Reads every channel and DM you are in. No invites.</text>
+<circle cx="304" cy="230" r="12" fill="#611f69"/>
+<text x="304" y="234.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="555.0" y="278" width="330" height="111" rx="10" fill="#fff" stroke="#2b5fd9" stroke-width="1.8"/>
+<text x="569.0" y="299" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="start">filterMessage (src/filter.ts)</text>
+<text x="569.0" y="318" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">Skip silently: excluded channel or person,</text>
+<text x="569.0" y="335" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">bot, under min_chars, skip_patterns, your</text>
+<text x="569.0" y="352" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">own message. Continue: real @mention of you,</text>
+<text x="569.0" y="369" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">keyword, user group, DM or !ask / !note.</text>
+<circle cx="537.0" cy="333.5" r="12" fill="#2b5fd9"/>
+<text x="537.0" y="338.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="555.0" y="411" width="330" height="111" rx="10" fill="#fff" stroke="#2b5fd9" stroke-width="1.8"/>
+<text x="569.0" y="432" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="start">Flow.receive (src/flow.ts)</text>
+<text x="569.0" y="451" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">claimMessage: the same message is never run</text>
+<text x="569.0" y="468" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">twice. Paused or quiet hours: queue in SQLite</text>
+<text x="569.0" y="485" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">and run later. Else join the one-at-a-time</text>
+<text x="569.0" y="502" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">check queue (changes wait in their own queue).</text>
+<circle cx="537.0" cy="466.5" r="12" fill="#2b5fd9"/>
+<text x="537.0" y="471.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<line x1="714" y1="574" x2="334" y2="574" stroke="#2b5fd9" stroke-width="2.4" marker-end="url(#m2b5fd9)" />
+<text x="525.0" y="565" font-size="12.5" font-weight="700" fill="#2b5fd9" text-anchor="middle">Read the thread: who, where, permalink, context</text>
+<text x="525.0" y="591" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Linked messages (up to 3) are read too.</text>
+<circle cx="304" cy="574" r="12" fill="#2b5fd9"/>
+<text x="304" y="578.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="555.0" y="622" width="330" height="94" rx="10" fill="#fff" stroke="#2b5fd9" stroke-width="1.8"/>
+<text x="569.0" y="643" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="start">Caps.take('check')</text>
+<text x="569.0" y="662" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">Daily checks left? Plan usage under 70% (5h)</text>
+<text x="569.0" y="679" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">and 80% (week)? If not: DM you 'Not checked:</text>
+<text x="569.0" y="696" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">&lt;who&gt; in &lt;where&gt;' with a link. Nothing runs.</text>
+<circle cx="537.0" cy="669.0" r="12" fill="#2b5fd9"/>
+<text x="537.0" y="673.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<line x1="726" y1="768" x2="1096" y2="768" stroke="#d97757" stroke-width="2.4" marker-end="url(#md97757)" />
+<text x="910.0" y="759" font-size="12.5" font-weight="700" fill="#d97757" text-anchor="middle">Start a run: system prompt + task + JSON schema</text>
+<text x="910.0" y="785" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">House rules, examples, project map. No tokens. Max 15 turns.</text>
+<circle cx="694" cy="768" r="12" fill="#d97757"/>
+<text x="694" y="772.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="1106" y1="846" x2="1496" y2="846" stroke="#c0392b" stroke-width="2.4" marker-end="url(#mc0392b)" />
+<text x="1300.0" y="837" font-size="12.5" font-weight="700" fill="#c0392b" text-anchor="middle">Every tool call hits the PreToolUse hook first</text>
+<text x="1300.0" y="863" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Bash, Read, Grep, Jira, Slack search, notes, AWS read tool</text>
+<circle cx="1074" cy="846" r="12" fill="#c0392b"/>
+<text x="1074" y="850.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<rect x="950" y="894" width="1030" height="81" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<text x="966" y="916" font-size="13" font-weight="800" fill="#c0392b" text-anchor="start">Guard decision  (default deny)</text>
+<text x="966" y="936" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">ALLOW  plain read-only aws / git / gh, reads inside project folders, Jira reads on your project keys</text>
+<text x="966" y="953" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">ASK YOU  edit, commit, push, PR, note publish, Jira write  →  Approve / Deny DM, 30 min, silence = no</text>
+<text x="966" y="970" font-size="12" font-weight="400" fill="#5b6478" text-anchor="start">DENY  deploy, AWS delete, secret values, pipes and redirects, force push  →  refusal goes back to Claude</text>
+<line x1="1494" y1="1027" x2="1104" y2="1027" stroke="#2e8b57" stroke-width="2.4" marker-end="url(#m2e8b57)" stroke-dasharray="7 6"/>
+<text x="1300.0" y="1018" font-size="12.5" font-weight="700" fill="#2e8b57" text-anchor="middle">Allowed result, redacted (secrets are names only)</text>
+<text x="1300.0" y="1044" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">AWS runs in agent code; Claude never sees keys.</text>
+<circle cx="1074" cy="1027" r="12" fill="#2e8b57"/>
+<text x="1074" y="1031.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<rect x="935.0" y="1075" width="330" height="77" rx="10" fill="#fff" stroke="#d97757" stroke-width="1.8"/>
+<text x="949.0" y="1096" font-size="12.5" font-weight="800" fill="#d97757" text-anchor="start">Loop 7 → 8 until Claude has an answer</text>
+<text x="949.0" y="1115" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">Needs an expired AWS login? You get the</text>
+<text x="949.0" y="1132" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">`aws sso login` command to run.</text>
+<circle cx="917.0" cy="1113.5" r="12" fill="#d97757"/>
+<text x="917.0" y="1118.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<line x1="1094" y1="1204" x2="724" y2="1204" stroke="#d97757" stroke-width="2.4" marker-end="url(#md97757)" />
+<text x="910.0" y="1195" font-size="12.5" font-weight="700" fill="#d97757" text-anchor="middle">Result: skip?, project, findings, reply, change</text>
+<text x="910.0" y="1221" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">skip = true: marked done, you hear nothing.</text>
+<circle cx="694" cy="1204" r="12" fill="#d97757"/>
+<text x="694" y="1208.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<rect x="555.0" y="1252" width="330" height="94" rx="10" fill="#fff" stroke="#2b5fd9" stroke-width="1.8"/>
+<text x="569.0" y="1273" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="start">Redact, then save the card</text>
+<text x="569.0" y="1292" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">Output is redacted again, stored in SQLite, the</text>
+<text x="569.0" y="1309" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">tag is added to your pending list, and your next</text>
+<text x="569.0" y="1326" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">chat message remembers what was found.</text>
+<circle cx="537.0" cy="1299.0" r="12" fill="#2b5fd9"/>
+<text x="537.0" y="1303.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<line x1="726" y1="1398" x2="1826" y2="1398" stroke="#d49a1a" stroke-width="2.4" marker-end="url(#md49a1a)" />
+<text x="1275.0" y="1389" font-size="12.5" font-weight="700" fill="#d49a1a" text-anchor="middle">DM: findings + suggested reply</text>
+<text x="1275.0" y="1415" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">[Send as me] [Edit] [Discard] and [Do it] when a change is proposed.</text>
+<circle cx="694" cy="1398" r="12" fill="#d49a1a"/>
+<text x="694" y="1402.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<line x1="1824" y1="1476" x2="724" y2="1476" stroke="#d49a1a" stroke-width="2.4" marker-end="url(#md49a1a)" />
+<text x="1275.0" y="1467" font-size="12.5" font-weight="700" fill="#d49a1a" text-anchor="middle">Press Send as me (or Edit, then send)</text>
+<circle cx="694" cy="1476" r="12" fill="#d49a1a"/>
+<text x="694" y="1480.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<line x1="714" y1="1540" x2="334" y2="1540" stroke="#611f69" stroke-width="2.4" marker-end="url(#m611f69)" />
+<text x="525.0" y="1531" font-size="12.5" font-weight="700" fill="#611f69" text-anchor="middle">chat.postMessage as you, in the thread</text>
+<text x="525.0" y="1557" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Discard posts nothing. The pending item is cleared either way.</text>
+<circle cx="304" cy="1540" r="12" fill="#611f69"/>
+<text x="304" y="1544.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">14</text>
+<line x1="1824" y1="1618" x2="724" y2="1618" stroke="#d49a1a" stroke-width="2.4" marker-end="url(#md49a1a)" />
+<text x="1275.0" y="1609" font-size="12.5" font-weight="700" fill="#d49a1a" text-anchor="middle">Press Do it</text>
+<circle cx="694" cy="1618" r="12" fill="#d49a1a"/>
+<text x="694" y="1622.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">15</text>
+<rect x="555.0" y="1652" width="330" height="94" rx="10" fill="#fff" stroke="#2b5fd9" stroke-width="1.8"/>
+<text x="569.0" y="1673" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="start">Change run (own queue, up to 30 turns)</text>
+<text x="569.0" y="1692" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">git worktree in ~/agent-worktrees, on a new</text>
+<text x="569.0" y="1709" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">branch. Edits stay inside it. Package, tsconfig</text>
+<text x="569.0" y="1726" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="start">and shell-script edits are still asked one by one.</text>
+<circle cx="537.0" cy="1699.0" r="12" fill="#2b5fd9"/>
+<text x="537.0" y="1703.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">16</text>
+<line x1="726" y1="1798" x2="1096" y2="1798" stroke="#d97757" stroke-width="2.4" marker-end="url(#md97757)" />
+<text x="910.0" y="1789" font-size="12.5" font-weight="700" fill="#d97757" text-anchor="middle">Claude edits files; guard checks every call</text>
+<text x="910.0" y="1815" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Then the tsc build check; a failed build stops here.</text>
+<circle cx="694" cy="1798" r="12" fill="#d97757"/>
+<text x="694" y="1802.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">17</text>
+<line x1="726" y1="1876" x2="1826" y2="1876" stroke="#d49a1a" stroke-width="2.4" marker-end="url(#md49a1a)" />
+<text x="1275.0" y="1867" font-size="12.5" font-weight="700" fill="#d49a1a" text-anchor="middle">Can I commit this as you? Full diff shown. Then: Push the branch? Open a pull request?</text>
+<text x="1275.0" y="1893" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Each is Approve / Deny. Too long to show in full means refused.</text>
+<circle cx="694" cy="1876" r="12" fill="#d49a1a"/>
+<text x="694" y="1880.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">18</text>
+<line x1="1824" y1="1954" x2="724" y2="1954" stroke="#2e8b57" stroke-width="2.4" marker-end="url(#m2e8b57)" />
+<text x="1275.0" y="1945" font-size="12.5" font-weight="700" fill="#2e8b57" text-anchor="middle">Approve</text>
+<circle cx="694" cy="1954" r="12" fill="#2e8b57"/>
+<text x="694" y="1958.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">19</text>
+<line x1="726" y1="2018" x2="1496" y2="2018" stroke="#24292f" stroke-width="2.4" marker-end="url(#m24292f)" />
+<text x="1110.0" y="2009" font-size="12.5" font-weight="700" fill="#24292f" text-anchor="middle">git commit, git push, gh pr create  (only after each Approve)</text>
+<text x="1110.0" y="2035" font-size="11.5" font-weight="400" fill="#5b6478" text-anchor="middle">Result: a branch and a pull request on GitHub. The agent never deploys.</text>
+<circle cx="694" cy="2018" r="12" fill="#24292f"/>
+<text x="694" y="2022.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">20</text>
+<line x1="726" y1="2096" x2="1826" y2="2096" stroke="#d49a1a" stroke-width="2.4" marker-end="url(#md49a1a)" />
+<text x="1275.0" y="2087" font-size="12.5" font-weight="700" fill="#d49a1a" text-anchor="middle">Report: what happened, including anything done before a failure</text>
+<circle cx="694" cy="2096" r="12" fill="#d49a1a"/>
+<text x="694" y="2100.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">21</text>
+<text x="1000.0" y="2190" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Things you type yourself (DM, !ask, @devops) skip the trigger filter, run at once even in quiet hours, and answer in your DM. today, pending, !status and ping use no Claude allowance.</text>
+</svg>
