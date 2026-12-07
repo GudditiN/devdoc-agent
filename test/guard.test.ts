@@ -142,7 +142,7 @@ test("the hook asks, honours the answer, marks prod and adds a note expiry", asy
   const note = await run("mcp__devdoc__create_share_link", { content: "x" }, true);
   assert.equal(note.permissionDecision, "allow");
   assert.equal(note.updatedInput?.expiry, "30d");
-  await run("Bash", { command: "aws ssm get-command-invocation --command-id c --instance-id i --profile agent-ro-acme-stage" }, true, check);
+  await run("Bash", { command: "aws ssm get-command-invocation --command-id c --instance-id i --profile agent-ro-prod" }, true, check);
   assert.equal(seen.at(-1)?.prod, true);
   assert.equal((await run("Write", { file_path: join(tree, "big"), content: "x".repeat(30_000) }, true)).permissionDecision, "deny");
 });
@@ -221,7 +221,7 @@ test("asking which branches hold a commit is a read; creating or deleting one is
 
 test("secrets written in code never survive into a reply; ordinary settings do", () => {
   for (const t of ["swaggerPassword: 'hunter2abc',", 'SWAGGER_BASIC_AUTH_PASSWORD: "hunter2abc"', "const clientSecret = `hunter2abc`"]) assert.doesNotMatch(redact(t), /hunter2/, t);
-  for (const t of ["PAYMENTS_REQUESTS_PER_MINUTE: '120'", 'secretName: "prod/db/main"', "tokenTtlSeconds: 3600"]) assert.equal(redact(t), t);
+  for (const t of ["POLYMARKET_REQUESTS_PER_MINUTE: '120'", 'secretName: "prod/db/main"', "tokenTtlSeconds: 3600"]) assert.equal(redact(t), t);
 });
 
 test("commits and pull requests carry only the owner's name", () => {
@@ -246,9 +246,9 @@ test("AWS credentials are fetched only for the profile a command uses, and failu
   };
   assert.equal(await decide("git status"), "allow");
   assert.equal(await decide(`aws sts get-caller-identity ${P}`), "allow");
-  assert.equal(await decide("aws sts get-caller-identity --profile=agent-ro-acme-stage"), "deny");
-  assert.equal(await decide("aws sts get-caller-identity --profile acme-qa"), "deny");
-  assert.deepEqual(asked, ["agent-ro-qa", "agent-ro-acme-stage"]);
+  assert.equal(await decide("aws sts get-caller-identity --profile=agent-ro-prod"), "deny");
+  assert.equal(await decide("aws sts get-caller-identity --profile qa-acct"), "deny");
+  assert.deepEqual(asked, ["agent-ro-qa", "agent-ro-prod"]);
 });
 
 test("reads that can return passwords, keys, user data or write a file are refused", () => {
@@ -281,7 +281,7 @@ test("with your own profiles only plain read-only commands run, and only through
   assert.doesNotMatch(await runOwnAws(`aws ecs list-clusters ${P}`, ctx.awsProfiles, cli), /abcdef123456/);
   await runOwnAws(`aws s3 rm s3://a/b ${P}`, ctx.awsProfiles, cli);
   assert.equal(seen.length, 1);
-  assert.throws(() => testConfig({ projects: { a: { repo_path: repo, environments: { qa: { aws_profile: "acme-qa", region: "us-east-1" } } } } }), /use_my_profiles/);
+  assert.throws(() => testConfig({ projects: { a: { repo_path: repo, environments: { qa: { aws_profile: "qa-acct", region: "us-east-1" } } } } }), /use_my_profiles/);
 });
 
 test("with your own profiles, an expired login is checked only when needed and names the command to run", async () => {

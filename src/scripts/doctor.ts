@@ -6,6 +6,8 @@ import { agentEnv } from "../agent/env.ts";
 import { awsCli } from "../aws/credentials.ts";
 import { ownLoginProblems } from "../aws/direct.ts";
 import { type Config, type Secrets, awsProfiles, loadConfig, loadSecrets } from "../config.ts";
+import { Jira } from "../jira/client.ts";
+import { jiraProjects } from "../agent/run.ts";
 import { expand } from "../paths.ts";
 
 let failed = 0;
@@ -27,6 +29,18 @@ await check(".env tokens", () => void (secrets = loadSecrets()));
 await check("claude", () => version(secrets?.claudePath ?? "claude"));
 for (const bin of ["git", "gh", "aws"]) await check(bin, () => version(bin));
 await check("gh signed in", () => void execFileSync("gh", ["auth", "status"], { stdio: "pipe" }));
+
+if (config?.jira.enabled) {
+  await check("jira", async () => {
+    const j = secrets?.jira;
+    const base = config.jira.base_url || j?.baseUrl;
+    if (!j || !base) throw new Error("set JIRA_EMAIL, JIRA_API_TOKEN and JIRA_BASE_URL (or jira.base_url) in .env");
+    const client = new Jira(base, j.email, j.token);
+    const me = await client.myself();
+    for (const key of jiraProjects(config)) if (!(await client.projectExists(key))) throw new Error(`project ${key} not found or not visible to ${me.displayName}`);
+    return `${me.displayName}, ${config.jira.allow_writes ? "writes allowed (each needs your Approve)" : "read-only"}`;
+  });
+}
 
 if (config) {
   for (const [name, p] of Object.entries(config.projects)) {

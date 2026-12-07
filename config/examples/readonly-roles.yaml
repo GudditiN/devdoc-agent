@@ -1,0 +1,11 @@
+# AWS itself enforces read-only: deploy infra/ once per account, then use the agent-ro-* profiles
+# it creates (see docs/getting-started.md, "AWS"). Choose this for a shared or production-heavy account.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: false }
+projects:
+  platform:
+    repo_path: ~/code/platform-infra
+    github: acme/platform-infra
+    environments:
+      dev:  { aws_profile: agent-ro-dev,  region: eu-west-1 }
+      prod: { aws_profile: agent-ro-prod, region: eu-west-1 }

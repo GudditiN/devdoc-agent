@@ -1,0 +1,19 @@
+# Designers DM you images; the agent proposes clean names and a folder, you press Upload.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: true }
+uploads:
+  enabled: true
+  requesters: [U0DESIGNER1, U0DESIGNER2]
+  aws_profile: acme-prod
+  region: us-east-1
+  bucket: acme-marketing-assets
+  cdn_base: https://assets.example.com
+  prefixes: ["banners/", "blog/"]
+  max_files: 20
+  max_mb: 15
+projects:
+  marketing:
+    repo_path: ~/code/marketing-site
+    github: acme/marketing-site
+    environments:
+      prod: { aws_profile: acme-prod, region: us-east-1 }

@@ -38,13 +38,13 @@ test("a message is claimed once", () => {
 });
 
 test("your typed name triggers as a whole word", () => {
-  const c = testConfig({ triggers: { keywords: ["sam"] } });
-  for (const text of ["sam can you check qa?", "@Sam is prod down?", "please check this, Sam.", "SAM: deploy failed"]) assert.equal(kind({ text }, c), "run", text);
-  for (const text of ["samneyulu joined today", "mail sam@example.com about it", "see <https://x.io/sam/page> for details", "branch feature/sam-fix is red", "who is naganjaneyulu here"]) {
+  const c = testConfig({ triggers: { keywords: ["alex"] } });
+  for (const text of ["alex can you check qa?", "@Alex is prod down?", "please check this, Alex.", "ALEX: deploy failed"]) assert.equal(kind({ text }, c), "run", text);
+  for (const text of ["alexneyulu joined today", "mail alex@example.com about it", "see <https://x.io/alex/page> for details", "branch feature/alex-fix is red", "who is naganjaneyulu here"]) {
     assert.equal(kind({ text }, c), "skip", text);
   }
-  assert.equal(kind({ text: "sam ping" }, c), "ping");
-  assert.equal(kind({ text: "thanks sam" }, c), "skip");
-  assert.equal(kind({ text: "sam can you check qa?" }), "skip", "off unless configured");
-  assert.equal(kind({ text: "sam can you check qa?", user: ME }, c), "skip");
+  assert.equal(kind({ text: "alex ping" }, c), "ping");
+  assert.equal(kind({ text: "thanks alex" }, c), "skip");
+  assert.equal(kind({ text: "alex can you check qa?" }), "skip", "off unless configured");
+  assert.equal(kind({ text: "alex can you check qa?", user: ME }, c), "skip");
 });

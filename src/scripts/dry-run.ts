@@ -2,9 +2,9 @@
  * Try the agent from your terminal. Slack is never contacted, nothing is posted or published, and every
  * approval is answered "no". Your daily caps and state are untouched.
  *
- *   npm run dry-run -- filter "@sam qa api is down"   would this message start the agent? (free)
- *   npm run dry-run -- tag "@sam qa api is down"      what you'd get if someone tagged you
- *   npm run dry-run -- ask "is myapp prod healthy?"     what you'd get if you DMed the agent
+ *   npm run dry-run -- filter "@alex qa api is down"   would this message start the agent? (free)
+ *   npm run dry-run -- tag "@alex qa api is down"      what you'd get if someone tagged you
+ *   npm run dry-run -- ask "is shop prod healthy?"     what you'd get if you DMed the agent
  *
  * "tag" and "ask" use your real Claude Code, plan allowance and read-only AWS roles.
  */

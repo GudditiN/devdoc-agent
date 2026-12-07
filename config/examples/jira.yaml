@@ -1,0 +1,21 @@
+# Jira Cloud: tickets are searched and read; creating, commenting and moving them is optional and always
+# needs your Approve. Put JIRA_BASE_URL, JIRA_EMAIL and JIRA_API_TOKEN in .env.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: true }
+jira:
+  enabled: true
+  allow_writes: true              # false = read-only: it can look tickets up but only suggests changes
+  max_results: 10
+projects:
+  api:
+    repo_path: ~/code/api
+    github: acme/api
+    jira_project: API             # reads and writes are limited to these keys, nothing else in Jira
+    environments:
+      prod: { aws_profile: acme-prod, region: us-east-1 }
+  web:
+    repo_path: ~/code/web
+    github: acme/web
+    jira_project: WEB
+    environments:
+      prod: { aws_profile: acme-prod, region: us-east-1 }

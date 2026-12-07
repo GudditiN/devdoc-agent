@@ -31,7 +31,7 @@ function setup() {
   const flow = new Flow({
     config, store, owner, caps: new Caps(store, config),
     approvals: { request: async () => false },
-    runner: (async (r: RunRequest<unknown>) => (runs.push(r), { result: { answer: "qa is healthy", project: "shop", env: "qa", proposed_change: null }, costUsd: 0 })) as Runner,
+    runner: (async (r: RunRequest<unknown>) => (runs.push(r), { result: { answer: "qa is healthy", project: "web", env: "qa", proposed_change: null }, costUsd: 0 })) as Runner,
     read: async () => { throw new Error("not used"); },
     credentials: async () => [],
     postAsOwner: async () => { throw new Error("nothing is sent to others"); },
@@ -86,10 +86,10 @@ test("your agent channel is answered only while you are alone in it", async () =
 });
 
 test("the summary is a briefing and only links it was given", () => {
-  const step = (url: string | null) => ({ action: "Reply to Tavi about <!channel> pricing", who: "Tavi", urgent: true, url });
+  const step = (url: string | null) => ({ action: "Reply to Jeel about <!channel> pricing", who: "Jeel", urgent: true, url });
   const pr = "https://github.com/o/infra/pull/92";
   const r = summaryReport(
-    { headline: "Busy day", topics: [{ area: "Billing UAT", status: "done", text: "Shared the plan.", url: pr }], next: [step(pr), step("https://x.slack.com/archives/EVIL/p2"), step("https://evil.example/a")], others: [] },
+    { headline: "Busy day", topics: [{ area: "Shop UAT", status: "done", text: "Shared the plan.", url: pr }], next: [step(pr), step("https://x.slack.com/archives/EVIL/p2"), step("https://evil.example/a")], others: [] },
     "Thu 3 Dec",
     `see ${pr} and https://evil.example/a`,
     ["1 PR reviewed"],
@@ -113,10 +113,10 @@ test("Slack search is for your own questions and hides excluded places and keys"
   const base = { stage: "check" as const, cwd: "/tmp", writeRoot: null, conversation: "" };
   assert.equal(classify("mcp__slack__search", { query: "x" }, guardContext(testConfig(), base)).kind, "deny");
   assert.equal(classify("mcp__slack__search", { query: "x" }, guardContext(testConfig(), { ...base, slackSearch: async () => "" })).kind, "allow");
-  const m = (id: string, text: string) => ({ ts: "1", user: "U2", username: "tavi", text, channel: { id, name: "ops" } });
-  const user = { search: { messages: async () => ({ messages: { matches: [m("C1", 'arn:aws:secretsmanager:us-east-1:1:secret:billing/x-abc and QWxhZGRpbjpvcGVuc2VzYW1lMTIzNDU2Nzg5MDEyMzQ1Njc4OTA='), m("C0RANDOM", "hidden place"), m("D0BOT", "agent dm")] } }) } } as never;
+  const m = (id: string, text: string) => ({ ts: "1", user: "U2", username: "jeel", text, channel: { id, name: "ops" } });
+  const user = { search: { messages: async () => ({ messages: { matches: [m("C1", 'arn:aws:secretsmanager:us-east-1:1:secret:shop/x-abc and QWxhZGRpbjpvcGVuc2VzYW1lMTIzNDU2Nzg5MDEyMzQ1Njc4OTA='), m("C0RANDOM", "hidden place"), m("D0BOT", "agent dm")] } }) } } as never;
   const out = await slackSearch(user, testConfig(), async () => ["D0BOT"])("x");
-  assert.match(out, /secret:billing\/x-abc/);
+  assert.match(out, /secret:shop\/x-abc/);
   assert.doesNotMatch(out, /QWxhZ|hidden place|agent dm/);
 });
 
@@ -138,11 +138,11 @@ test("Slack documents are opened only for your own questions, never from exclude
   const read = slackFileReader(
     { files: { info: (async () => ({ file: matches[0] })) as never }, search: { files: (async () => ({ files: { matches } })) as never } },
     testConfig(),
-    async (file) => (fetched.push(file.name), Buffer.from("Repo: acme-org/x\nPassword: hunter2222\nAPI key is `abcd1234efgh`\n-----BEGIN RSA PRIVATE KEY-----\nMIIE\n-----END RSA PRIVATE KEY-----")),
+    async (file) => (fetched.push(file.name), Buffer.from("Repo: acme/x\nPassword: hunter2222\nAPI key is `abcd1234efgh`\n-----BEGIN RSA PRIVATE KEY-----\nMIIE\n-----END RSA PRIVATE KEY-----")),
     async () => [],
   );
   const out = await read("notes.md");
-  assert.match(out, /acme-org\/x/);
+  assert.match(out, /acme\/x/);
   assert.doesNotMatch(out, /hunter2222|abcd1234efgh|MIIE/);
   for (const [bad, why] of [[f("notes.md", ["C0RANDOM"]), /No file/], [f("notes.md", ["C1"], "U0FAMILY"), /No file/], [f(".env", ["C1"]), /never opened/], [f("a.zip", ["C1"]), /isn't a text/]] as const) {
     matches = [bad];
@@ -162,8 +162,8 @@ test("everything sent to you has one layout; replies in progress stay one line",
   }
   assert.match(JSON.stringify(dressed("🗓 *Today*\n\nbody\n_a note_")), /"context".*a note/);
   for (const quick of ["👀 On it.", "pong", "Writing your standup… about a minute."]) assert.equal(dressed(quick), undefined, quick);
-  const card = { incoming: { channel: "D1", channelType: "im", user: "U1", text: "q", ts: "1", direct: true }, who: "you", where: "our chat", context: "", project: "shop", env: "qa", findings: "healthy", reply: "", proposedChange: null, changeStarted: false } as const;
-  assert.match(JSON.stringify(cardBlocks(1, card, "open")), /^\[\{"type":"header".*💬 Answer  ·  shop qa/);
+  const card = { incoming: { channel: "D1", channelType: "im", user: "U1", text: "q", ts: "1", direct: true }, who: "you", where: "our chat", context: "", project: "web", env: "qa", findings: "healthy", reply: "", proposedChange: null, changeStarted: false } as const;
+  assert.match(JSON.stringify(cardBlocks(1, card, "open")), /^\[\{"type":"header".*💬 Answer  ·  web qa/);
 });
 
 test("the git steps: only a plain tsc build runs unasked, and the commit holds exactly the edit", async () => {
@@ -179,7 +179,7 @@ test("the git steps: only a plain tsc build runs unasked, and the commit holds e
   writeFileSync(join(dir, "lib", "a.ts"), "export const a = 1;\n");
   const files = await commits.changed(dir);
   assert.deepEqual(files, ["lib/a.ts"]);
-  const project = testConfig({}, dir).projects.shop!;
+  const project = testConfig({}, dir).projects.web!;
   const built = await commits.build(dir, { ...project, stack_dir: "." }, files);
   assert.equal(built.ok, null);
   assert.match(built.note, /more than a plain tsc/);

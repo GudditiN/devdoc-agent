@@ -18,7 +18,7 @@ export const slackFiles = (files: RawMessage["files"]): SlackFile[] =>
 
 export type Verdict = { kind: "run" | "ping" | "upload" | "command"; incoming: Incoming } | { kind: "skip"; reason: string };
 
-/** Whole words only, so "sam" doesn't match inside a longer name, a link or an email address. */
+/** Whole words only, so "alex" doesn't match inside a longer name, a link or an email address. */
 export function keywordPattern(keywords: string[]): RegExp | null {
   if (!keywords.length) return null;
   const words = keywords.map((k) => k.replace(/^@/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");

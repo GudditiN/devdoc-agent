@@ -1,0 +1,23 @@
+# One CDK repo for several products, several AWS accounts, and an environment whose name hides production.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: true }
+projects:
+  storefront:
+    group: commerce
+    repo_path: ~/code/infra          # the shared CDK repo
+    github: acme/infra
+    stack_dir: "."
+    code_paths: [~/code/storefront, ~/code/storefront-workers]
+    notes: "Shared CDK repo; synth and diff need --context env=dev|staging|prod. Stacks: storefront-web, storefront-db, storefront-workers."
+    environments:
+      dev:     { aws_profile: acme-dev,     region: us-east-1 }
+      staging: { aws_profile: acme-staging, region: us-east-1 }
+      prod:    { aws_profile: acme-prod,    region: us-east-1 }
+  billing:
+    group: commerce
+    repo_path: ~/code/infra
+    github: acme/infra
+    notes: "Billing's PRODUCTION is CDK env=live in the 'acme-billing' account: the word 'live' is not 'prod', so it is flagged."
+    environments:
+      dev:  { aws_profile: acme-dev,     region: eu-west-1 }
+      live: { aws_profile: acme-billing, region: eu-west-1, production: true }   # shown as PROD on approvals

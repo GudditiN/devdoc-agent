@@ -1,10 +1,10 @@
 ---
-description: My devops agent - start, stop, status, standup, today, pending, summary, or ask a question
+description: The devops agent - start, stop, status, standup, today, pending, summary, or ask a question
 argument-hint: start | stop | status | standup | today | pending | summary | <question>
 ---
-Run my devops agent for: $ARGUMENTS
+Run the devops agent for: $ARGUMENTS
 
-Run commands in the devops-agent project folder (the current folder when Claude Code is opened there).
+The project is the folder Claude Code is opened in. Run commands there.
 
 - `standup`, `today`, `pending`, `summary`, `status`: run `npm run --silent devops -- <word>`.
 - `start`: first check `ps -axo command= | grep "[s]rc/index.ts"`. If it prints nothing, run `npm start` in the background and confirm it says it is running. It stops when this Claude session ends.

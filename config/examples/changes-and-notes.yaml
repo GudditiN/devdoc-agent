@@ -1,0 +1,14 @@
+# "Do it" runs: edits go to a separate worktree, you approve the commit once, then the push and PR.
+# Notes are write-ups (incident summaries) published to a devdoc-style link that expires.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: true }
+changes: { auto_edit: true }
+models: { investigate: sonnet, change: sonnet, writing: haiku }
+defaults: { worktree_root: ~/agent-worktrees }
+notes: { enabled: true, default_expiry: 7d, summary_without_approval: false }
+projects:
+  service:
+    repo_path: ~/code/service
+    github: acme/service
+    environments:
+      prod: { aws_profile: acme-prod, region: us-east-1 }

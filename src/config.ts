@@ -13,6 +13,8 @@ const Environment = z.object({
   aws_profile: z.string().regex(/^[\w.-]+$/),
   source: z.string().optional(),
   region: z.string().min(1),
+  /** Treat this environment as production (extra warning on approvals) even when it isn't named "prod…". */
+  production: z.boolean().default(false),
 });
 
 const Project = z.object({
@@ -25,6 +27,8 @@ const Project = z.object({
   channels: z.array(z.string()).default([]),
   /** Where to look: stack names, domains, anything that helps Claude find the right resources. */
   notes: z.string().default(""),
+  /** The Jira project key (e.g. "ENG") whose tickets belong to this project. Needed for the Jira tools. */
+  jira_project: z.string().regex(/^[A-Z][A-Z0-9_]+$/, 'a Jira project key like "ENG"').optional(),
   /** Local checkouts of the application code, readable by the agent. */
   code_paths: z.array(z.string()).default([]),
 });
@@ -46,7 +50,7 @@ export const ConfigSchema = z.object({
   triggers: z
     .object({
       mentions_me: z.boolean().default(true),
-      /** Your names as people type them without a real mention, e.g. ["sam"] also matches "@sam". */
+      /** Your names as people type them without a real mention, e.g. ["alex"] also matches "@alex". */
       keywords: z.array(z.string().min(3)).default([]),
       dms_to_me: z.boolean().default(false),
       my_user_groups: z.array(z.string()).default([]),
@@ -123,7 +127,9 @@ export const ConfigSchema = z.object({
   defaults: z.object({ worktree_root: z.string().default("~/agent-worktrees") }).prefault({}),
   notes: z
     .object({
-      enabled: z.boolean().default(true),
+      /** Off by default: notes are published to a third-party service and anyone with the link can read them. */
+      enabled: z.boolean().default(false),
+      /** An MCP server that offers devdoc-style tools (create_share_link, get_shared_document, …). */
       mcp_url: z.url().default("https://devdoc.is-a.dev/mcp"),
       /** Applied when a note is published; links are readable by anyone who has them. */
       default_expiry: z.enum(["1h", "24h", "7d", "30d", "never"]).default("30d"),
@@ -140,11 +146,27 @@ export const ConfigSchema = z.object({
       aws_profile: z.string().default(""),
       region: z.string().default("us-east-1"),
       bucket: z.string().default(""),
+      /** Public base URL that serves the bucket (a CDN or the bucket's website URL). */
       cdn_base: z.union([z.url(), z.literal("")]).default(""),
-      prefixes: z.array(z.string().regex(/^([\w-]+\/)+$/, 'like "images/"')).min(1).default(["uploads/"]),
+      prefixes: z.array(z.string().regex(/^([\w-]+\/)+$/, 'like "banners/"')).min(1).default(["uploads/"]),
       max_files: z.number().int().min(1).max(100).default(30),
       max_mb: z.number().min(1).max(200).default(25),
       warm_cache: z.boolean().default(true),
+    })
+    .prefault({}),
+  /**
+   * Jira Cloud. The token lives in .env and is used only by the agent's own code, never by Claude Code.
+   * Reads are limited to the Jira projects named in `projects.*.jira_project`.
+   */
+  jira: z
+    .strictObject({
+      enabled: z.boolean().default(false),
+      /** Or set JIRA_BASE_URL in .env. */
+      base_url: z.union([z.url(), z.literal("")]).default(""),
+      /** Allows create/comment/transition tools. Each one is still shown to you and needs your Approve. */
+      allow_writes: z.boolean().default(false),
+      /** Most issues one search returns. */
+      max_results: z.number().int().min(1).max(25).default(10),
     })
     .prefault({}),
   projects: z.record(z.string(), Project),
@@ -162,8 +184,15 @@ export function parseConfig(raw: unknown): Config {
   const result = ConfigSchema.safeParse(raw);
   if (!result.success) throw new Error(`Invalid config.yaml:\n${z.prettifyError(result.error)}`);
   for (const p of result.data.triggers.skip_patterns) new RegExp(p, "iu");
-  const u = result.data.uploads;
-  if (u.enabled && !(u.aws_profile && u.bucket && u.cdn_base)) throw new Error("Invalid config.yaml: uploads.enabled needs uploads.aws_profile, uploads.bucket and uploads.cdn_base.");
+  const { uploads, jira } = result.data;
+  if (uploads.enabled) {
+    const missing = (["bucket", "cdn_base", "aws_profile"] as const).filter((k) => !uploads[k]);
+    if (missing.length) throw new Error(`Invalid config.yaml: uploads.enabled needs ${missing.map((k) => `uploads.${k}`).join(", ")}`);
+    if (!uploads.requesters.length) throw new Error("Invalid config.yaml: uploads.enabled needs uploads.requesters (Slack member IDs)");
+  }
+  if (jira.enabled) {
+    if (!Object.values(result.data.projects).some((p) => p.jira_project)) throw new Error("Invalid config.yaml: jira.enabled needs at least one projects.<name>.jira_project");
+  }
   const own = awsProfiles(result.data).find((p) => !p.profile.startsWith("agent-ro-"));
   if (own && !result.data.aws.use_my_profiles) {
     throw new Error(`Invalid config.yaml: ${own.profile} is not an agent-ro-* profile. Set aws.use_my_profiles: true to use your own.`);
@@ -181,6 +210,8 @@ export interface Secrets {
   slackAppToken: string;
   slackBotToken: string;
   slackUserToken: string;
+  /** Jira Cloud login (an API token). Used only by the agent's own code. */
+  jira?: { email: string; token: string; baseUrl: string };
 }
 
 /** Reads .env into an object. Tokens are never copied into process.env, so child processes can't inherit them. */
@@ -200,6 +231,7 @@ export function loadSecrets(path = ENV_PATH): Secrets {
     slackAppToken: need("SLACK_APP_TOKEN", "xapp-"),
     slackBotToken: need("SLACK_BOT_TOKEN", "xoxb-"),
     slackUserToken: need("SLACK_USER_TOKEN", "xoxp-"),
+    jira: env.JIRA_EMAIL && env.JIRA_API_TOKEN ? { email: env.JIRA_EMAIL, token: env.JIRA_API_TOKEN, baseUrl: (env.JIRA_BASE_URL ?? "").replace(/\/+$/, "") } : undefined,
   };
 }
 
@@ -208,7 +240,7 @@ export function awsProfiles(config: Config): { profile: string; region: string; 
   const out = new Map<string, { profile: string; region: string; prod: boolean }>();
   for (const p of Object.values(config.projects)) {
     for (const [name, e] of Object.entries(p.environments)) {
-      const prod = /^prod/i.test(name) || (out.get(e.aws_profile)?.prod ?? false);
+      const prod = /^prod/i.test(name) || e.production || (out.get(e.aws_profile)?.prod ?? false);
       out.set(e.aws_profile, { profile: e.aws_profile, region: e.region, prod });
     }
   }

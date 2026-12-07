@@ -1,85 +1,117 @@
-# Copy to config/config.yaml and fill in every TODO. Your copy is never committed.
+# devops-agent configuration.
+# Copy to config/config.yaml and replace every TODO. Every other setting has a safe default; delete what you
+# don't need. Restart the agent after editing (examples.md, house-rules.md and project-context/ need no restart).
+# Complete, working variants for common setups are in config/examples/. A key-by-key reference is in
+# docs/configuration.md.
+
 agent:
-  name: devops-agent             # also change the name in slack-app-manifest.yaml
+  name: devops-agent              # shown in Slack; also change the name in slack-app-manifest.yaml
+
 owner:
-  slack_user_id: U0XXXXXXX       # TODO: Slack profile → ⋯ → Copy member ID
-# timezone: Europe/London        # caps and quiet hours; defaults to this Mac's zone
+  slack_user_id: U0XXXXXXX        # TODO: your Slack member ID (profile → ⋯ → Copy member ID)
+
+# timezone: Europe/London         # for caps, quiet hours, digest and standup. Defaults to this machine's zone.
+
+# ── Who and what the agent may read ─────────────────────────────────────────
 access:
   channels:
-    exclude: []                  # channel IDs that are never processed
-    private_channels: true
+    exclude: []                   # channel IDs that are never processed, e.g. [C0RANDOM, C0SOCIAL]
+    private_channels: true        # false: private channels are never read
   dms:
-    exclude_users: []            # their messages never go to Claude
-  ignore_users: []               # you are always ignored
+    exclude_users: []             # people whose DMs never reach Claude (family, HR, …)
+  ignore_users: []                # bots or people whose messages never trigger it. You are always ignored.
+
+# ── What starts a check ────────────────────────────────────────────────────
 triggers:
-  mentions_me: true              # <@you> anywhere you can see: the main trigger
-  keywords: []                   # e.g. [sam]: plain "sam" or "@sam" typed as text also triggers
-  dms_to_me: false               # true = every DM to you starts a check
-  my_user_groups: []             # e.g. ["S0XXXXXXX"]
+  mentions_me: true               # a real @mention of you, in any channel you can see
+  keywords: []                    # names people type as text, e.g. ["alex"] also matches "@alex"
+  dms_to_me: false                # true: every DM to you starts a check
+  my_user_groups: []              # Slack user groups you belong to, e.g. ["S0ONCALL"] (on-call rotations)
   ignore_bots: true
-  min_chars: 6                   # counted without the @mentions
-  quiet_hours: null              # e.g. "23:00-08:00": queued, run afterwards
-digest:                          # daily list of what is still waiting for you
+  min_chars: 6                    # shorter messages (after removing @mentions) are skipped
+  # skip_patterns: ["^(ok|thanks|done|👍|\\+1)\\W*$"]   # regexes for messages that never start a check
+  quiet_hours: null               # e.g. "22:00-08:00": tags are queued and run afterwards
+
+# ── Daily rhythm (all optional) ────────────────────────────────────────────
+digest:                           # a daily list of what is still waiting for you
   enabled: true
-  time: "18:00"
+  time: "17:30"
   days: [Mon, Tue, Wed, Thu, Fri]
-  channel: ""                    # empty = DM with the agent; your self-DM ID; or a channel ID (members see it)
+  channel: ""                     # empty = DM with the agent; or your private channel or self-DM ID
   lookback_days: 7
-  on_start: false                # first start of the day: what's waiting for you
-  draft_on_start: 2              # suggested replies for unanswered ones (one check each)
-standup:                         # what you did on your last working day, ready to share
+  on_start: false                 # also send it the first time you start the agent each day
+  draft_on_start: 3               # then draft replies for up to N unchecked messages (one check each)
+standup:                          # what you did on your last working day, ready to paste
   enabled: false
-  time: "09:00"                  # sent from this time, or when you first start the agent after it
+  time: "09:00"
   days: [Mon, Tue, Wed, Thu, Fri]
+
+# ── AWS ────────────────────────────────────────────────────────────────────
 aws:
-  use_my_profiles: false         # false: deploy infra/ and use agent-ro-* role profiles (AWS enforces read-only)
-                                 # true: use your own profiles; only the agent's own rules stop a write or secret read
-models:                          # which model does what: default | haiku | sonnet
-  investigate: default           # questions and tags (read-only)
-  change: default                # changes you approve
-  writing: haiku                 # standup and summary. These never get tools
+  # true:  the agent runs plain read-only commands with your own AWS profiles. Nothing to deploy, but AWS
+  #        itself blocks nothing: only the agent's rules stop a secret read or a write.
+  # false: use read-only role profiles named agent-ro-* (deploy infra/ once per account). AWS enforces it.
+  use_my_profiles: true
+
+# ── Claude ─────────────────────────────────────────────────────────────────
+models:                           # default | haiku | sonnet. Larger models are never used.
+  investigate: default            # questions and tags (read-only)
+  change: default                 # changes you approve
+  writing: haiku                  # standup and summary; these never get tools
 changes:
-  auto_edit: false               # edit in a separate worktree, run the build, then ask once before committing
-budget:                          # shares your Claude plan limits
-  daily_max_checks: 20           # leave out for no daily cap
-  daily_max_changes: 5
+  auto_edit: false                # true: edit in a separate worktree without asking, ask once before the commit
+budget:                           # shares your Claude plan limits
+  # daily_max_checks: 20          # leave out for no daily cap
+  # daily_max_changes: 5
   max_turns_check: 15
   max_turns_change: 30
-  max_turns_writing: 5           # standup and summary, 2 to 10
-  stop_at_5h_percent: 70         # no new runs once your plan's 5-hour usage reaches this
-  stop_at_week_percent: 80       # the same for the weekly limit
+  max_turns_writing: 5
+  stop_at_5h_percent: 70          # no new runs once your plan's 5-hour usage reaches this
+  stop_at_week_percent: 80
 approvals:
-  timeout_minutes: 30            # no answer = deny
+  timeout_minutes: 30             # no answer = no
 defaults:
-  worktree_root: ~/agent-worktrees
-notes:                           # publishes to a public notes service: anyone with a note's link can read it
+  worktree_root: ~/agent-worktrees  # where changes are made, never in your own checkout
+
+# ── Optional integrations ──────────────────────────────────────────────────
+jira:                             # Jira Cloud; token in .env (JIRA_EMAIL, JIRA_API_TOKEN, JIRA_BASE_URL)
   enabled: false
+  # base_url: https://your-team.atlassian.net   # or JIRA_BASE_URL in .env
+  allow_writes: false             # true: it may propose create / comment / move; each needs your Approve
+  max_results: 10                 # reads are limited to projects.*.jira_project below
+notes:                            # publishes write-ups through a devdoc-style MCP server
+  enabled: false                  # anyone with a note's link can read it: leave off unless you want it
   mcp_url: https://devdoc.is-a.dev/mcp
-  summary_without_approval: false  # true: `@devops summary note` publishes straight away
-  default_expiry: 30d            # 1h | 24h | 7d | 30d | never
-uploads:                         # optional: images sent in Slack, uploaded to your S3 bucket after you approve
-  enabled: false                 # to use it, fill in everything below
-  requesters: []                 # Slack member IDs allowed to ask for uploads
-  aws_profile: ""                # your profile; used only after you press Upload
+  default_expiry: 30d             # 1h | 24h | 7d | 30d | never
+  summary_without_approval: false # true: `@devops summary note` publishes straight away
+uploads:                          # image requests from named people go to an S3 bucket after you press Upload
+  enabled: false
+  requesters: []                  # Slack member IDs allowed to ask, e.g. [U0DESIGNER1]
+  aws_profile: ""                 # your profile; used only after you press Upload
   region: us-east-1
-  bucket: ""
-  cdn_base: ""                   # e.g. https://dxxxxxxxx.cloudfront.net
-  prefixes: ["uploads/"]         # first one is used when unclear
+  bucket: ""                      # e.g. my-assets
+  cdn_base: ""                    # public URL that serves the bucket, e.g. https://cdn.example.com
+  prefixes: ["uploads/"]          # allowed folders; the first is used when unclear
   warm_cache: true
 
-# This map is given to Claude so it picks the right repository and AWS profile.
-# An environment whose name starts with "prod" is treated as production.
+# ── Your projects ──────────────────────────────────────────────────────────
+# This map is given to Claude, so it picks the right profile, region and repository itself.
+# Add one entry per service or product. See config/examples/ for monorepo, CDK, Terraform, multi-account and
+# Jira variants.
 projects:
-  myapp:                         # TODO: your project's name
-    repo_path: ~/code/myapp-infra
-    github: your-org/myapp-infra
+  shop-api:
+    group: shop                   # optional: projects that belong together
+    repo_path: ~/code/shop-api    # TODO: local checkout (infrastructure code, or the service itself)
+    github: acme/shop-api         # TODO: owner/repo, used for links and gh commands
     base_branch: main
-    stack_dir: "."               # folder holding package.json for the infrastructure code
-    code_paths: [~/code/myapp]   # other repositories it may read
-    channels: []
-    notes: "One or two things worth knowing, e.g. stack names and entry files."
+    stack_dir: "."                # folder with the CDK / Terraform code inside the repo
+    # jira_project: SHOP          # Jira project key (needs jira.enabled)
+    # code_paths: [~/code/shop-web]  # more checkouts the agent may read
+    notes: "ECS service behind an ALB. Health check: /healthz. Stacks: shop-api-dev, shop-api-prod. Logs: /ecs/shop-api."
     environments:
-      dev:  { aws_profile: agent-ro-myapp-dev, region: us-east-1 }
-      prod: { aws_profile: agent-ro-myapp-prod, region: us-east-1 }
+      dev:  { aws_profile: acme-dev,  region: eu-west-1 }
+      prod: { aws_profile: acme-prod, region: eu-west-1 }
+    channels: [TODO]              # TODO: Slack channel IDs about this project (or leave empty)
+
 secrets:
   link_template: "https://{region}.console.aws.amazon.com/secretsmanager/secret?name={name}&region={region}"

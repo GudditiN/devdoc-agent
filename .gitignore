@@ -19,6 +19,7 @@ infra/cdk.context.json
 # Your own settings and notes (the *.example files are committed instead)
 config.yaml
 config/examples.md
+config/house-rules.md
 config/project-context/
 
 # Local data and logs
@@ -36,10 +37,3 @@ data/
 
 # Read-only copy of another project
 reference/
-
-# Local only: personal notes and leftovers
-plan.md
-startup.md
-launchd/
-scripts/install-service.sh
-slack-app-manifest.json

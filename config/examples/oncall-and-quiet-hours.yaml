@@ -1,0 +1,27 @@
+# On-call: respond to the on-call user group, stay out of noisy channels, hold messages overnight,
+# cap usage so the rest of your Claude plan stays yours.
+owner: { slack_user_id: U0XXXXXXX }
+timezone: America/New_York
+aws: { use_my_profiles: true }
+access:
+  channels: { exclude: [C0RANDOM, C0MEMES], private_channels: true }
+  dms: { exclude_users: [U0PARTNER] }
+triggers:
+  my_user_groups: [S0ONCALL]      # @oncall pings you too
+  keywords: [alex]
+  quiet_hours: "22:00-07:30"
+  min_chars: 8
+budget:
+  daily_max_checks: 15
+  daily_max_changes: 3
+  stop_at_5h_percent: 60
+  stop_at_week_percent: 70
+digest: { enabled: true, time: "17:00", days: [Mon, Tue, Wed, Thu, Fri], on_start: true, draft_on_start: 3 }
+standup: { enabled: true, time: "09:00" }
+projects:
+  payments:
+    repo_path: ~/code/payments
+    github: acme/payments
+    channels: [C0PAYMENTS]
+    environments:
+      prod: { aws_profile: acme-prod, region: us-east-1 }

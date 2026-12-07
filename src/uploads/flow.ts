@@ -161,7 +161,7 @@ export class Uploads {
       where: job.where,
       permalink: job.permalink,
       context: "",
-      project: null,
+      project: "uploads",
       env: "prod",
       findings: [
         `Uploaded ${done.length} file(s) to s3://${this.d.config.uploads.bucket}/${job.prefix}`,

@@ -6,12 +6,13 @@ import type { SlackFileReader } from "../slack/file.ts";
 import type { Config, Secrets } from "../config.ts";
 import { awsProfiles } from "../config.ts";
 import { runOwnAws } from "../aws/direct.ts";
+import { Jira, formatIssue, formatIssues, keyProject } from "../jira/client.ts";
 import type { PlanInfo } from "../limits/caps.ts";
 import { log } from "../log.ts";
 import { expand } from "../paths.ts";
 import { CONTEXT_DIR } from "./context-files.ts";
 import { agentEnv } from "./env.ts";
-import { replyExamples } from "./examples.ts";
+import { houseRules, replyExamples } from "./examples.ts";
 import { type GuardContext, type RequestApproval, makeGuard } from "./guard.ts";
 import { jsonSchema, parseOutput } from "./output.ts";
 
@@ -48,6 +49,7 @@ export function guardContext(config: Config, r: Pick<RunRequest<unknown>, "stage
     awsProfiles: profiles.map((p) => p.profile),
     prodProfiles: profiles.filter((p) => p.prod).map((p) => p.profile),
     notes: { enabled: config.notes.enabled, defaultExpiry: config.notes.default_expiry },
+    jira: { enabled: config.jira.enabled, writes: config.jira.allow_writes, projects: jiraProjects(config) },
     conversation: r.conversation,
     noteWrites: r.noteWrites,
     writing: r.writing,
@@ -57,6 +59,57 @@ export function guardContext(config: Config, r: Pick<RunRequest<unknown>, "stage
     awsDirect: config.aws.use_my_profiles,
   };
 }
+
+/** The Jira projects this agent may touch. */
+export const jiraProjects = (config: Config): string[] => [...new Set(Object.values(config.projects).flatMap((p) => (p.jira_project ? [p.jira_project] : [])))];
+
+const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
+
+const jiraServer = (jira: Jira, projects: string[], max: number) => {
+  const allowed = (key: string) => {
+    const p = keyProject(key);
+    if (!p || !projects.includes(p)) throw new Error("That Jira project is not allowed.");
+  };
+  return createSdkMcpServer({
+    name: "jira",
+    tools: [
+      tool(
+        "search",
+        "Search issues in one Jira project. Fields are combined with AND. Use it to find existing tickets before suggesting a new one.",
+        { project: z.string(), text: z.string().optional(), state: z.enum(["open", "done"]).optional(), assignee: z.enum(["me", "unassigned"]).optional(), status: z.string().optional(), updated_within_days: z.number().int().optional() },
+        async (a) => {
+          if (!projects.includes(a.project)) throw new Error("That Jira project is not allowed.");
+          return text(formatIssues(await jira.search({ project: a.project, text: a.text, state: a.state, assignee: a.assignee, status: a.status, updatedWithinDays: a.updated_within_days }, max)));
+        },
+      ),
+      tool("get", "Read one Jira issue with its latest comments.", { key: z.string() }, async ({ key }) => {
+        allowed(key);
+        const r = await jira.get(key);
+        return text(formatIssue(r.issue, r.comments));
+      }),
+      tool(
+        "create_issue",
+        "Create a Jira issue. The owner approves the exact text first. Search for duplicates before using this.",
+        { project: z.string(), type: z.string(), summary: z.string().max(250), description: z.string().max(8000), priority: z.string().optional(), labels: z.array(z.string()).max(10).optional() },
+        async (a) => {
+          if (!projects.includes(a.project)) throw new Error("That Jira project is not allowed.");
+          const key = await jira.createIssue(a);
+          return text(`Created ${key}: ${jira.issueUrl(key)}`);
+        },
+      ),
+      tool("comment", "Add a comment to a Jira issue. The owner approves the exact text first.", { key: z.string(), text: z.string().max(8000) }, async (a) => {
+        allowed(a.key);
+        await jira.comment(a.key, a.text);
+        return text(`Commented on ${a.key}: ${jira.issueUrl(a.key)}`);
+      }),
+      tool("transition", "Move a Jira issue to another status, by status name. The owner approves it first.", { key: z.string(), status: z.string() }, async (a) => {
+        allowed(a.key);
+        const now = await jira.transition(a.key, a.status);
+        return text(now ? `${a.key} is now ${now}.` : `${a.key} cannot move to "${a.status}" from its current status.`);
+      }),
+    ],
+  });
+};
 
 /**
  * The model you set as your own Claude Code default. Settings files are not loaded for bot runs (they
@@ -114,7 +167,8 @@ export function runLimits(config: Config, r: Pick<RunRequest<unknown>, "stage" |
 }
 
 /** Runs your installed Claude Code on your Claude plan. */
-export function claudeRunner(config: Config, secrets: Pick<Secrets, "claudePath" | "oauthToken">, onPlan?: (info: PlanInfo) => void): Runner {
+export function claudeRunner(config: Config, secrets: Pick<Secrets, "claudePath" | "oauthToken" | "jira">, onPlan?: (info: PlanInfo) => void): Runner {
+  const jira = config.jira.enabled && secrets.jira && (config.jira.base_url || secrets.jira.baseUrl) ? new Jira(config.jira.base_url || secrets.jira.baseUrl, secrets.jira.email, secrets.jira.token) : undefined;
   return async <T>(r: RunRequest<T>) => {
     const ctx = guardContext(config, r);
     const limits = runLimits(config, r);
@@ -140,6 +194,7 @@ export function claudeRunner(config: Config, secrets: Pick<Secrets, "claudePath"
         mcpServers: r.writing ? {} : {
           ...(config.notes.enabled ? { devdoc: { type: "http" as const, url: config.notes.mcp_url } } : {}),
           ...(r.slackSearch ? { slack: slackServer(r.slackSearch, r.slackFile) } : {}),
+          ...(jira ? { jira: jiraServer(jira, ctx.jira.projects, config.jira.max_results) } : {}),
           ...(ctx.awsDirect ? { aws: awsServer(ctx.awsProfiles) } : {}),
         },
         tools: limits.tools,
@@ -157,7 +212,7 @@ export function claudeRunner(config: Config, secrets: Pick<Secrets, "claudePath"
         },
         // Anything the hook did not explicitly allow is refused.
         canUseTool: async () => ({ behavior: "deny", message: "Not approved." }),
-        systemPrompt: { type: "preset", preset: "claude_code", append: r.writing ? r.system : r.system + replyExamples() },
+        systemPrompt: { type: "preset", preset: "claude_code", append: r.system + houseRules() + (r.writing ? "" : replyExamples()) },
         outputFormat: { type: "json_schema", schema: jsonSchema(r.schema) },
       },
     });

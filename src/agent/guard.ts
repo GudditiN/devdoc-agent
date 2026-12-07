@@ -3,12 +3,14 @@ import type { HookCallback } from "@anthropic-ai/claude-agent-sdk";
 import { ownProfileRefusal } from "../aws/direct.ts";
 import { looksSecret } from "../redact.ts";
 import { type BashContext, type Decision, allow, ask, classifyBash, deny } from "./bash.ts";
+import { keyProject } from "../jira/client.ts";
 import { infraRisks } from "./infra.ts";
 import { envNames, inside, isEnvFile, isSecretFile, realish } from "./paths.ts";
 import { tokenize } from "./shell.ts";
 
 export const NOTES_PREFIX = "mcp__devdoc__";
 export const AWS_TOOL = "mcp__aws__read";
+export const JIRA_PREFIX = "mcp__jira__";
 
 export interface GuardContext extends BashContext {
   /** Your own profiles are in use: AWS goes only through the bot's read-only tool. */
@@ -27,6 +29,8 @@ export interface GuardContext extends BashContext {
   autoEdit?: boolean;
   /** A standup or summary: it only rewrites what it is given, so every tool is refused. */
   writing?: boolean;
+  /** Jira tools: only these Jira projects (from `projects.*.jira_project`) can be read or written. */
+  jira: { enabled: boolean; writes: boolean; projects: string[] };
   /** True when you asked directly: note writes may then be requested outside the change stage. */
   noteWrites?: boolean;
 }
@@ -89,7 +93,21 @@ export function classify(tool: string, input: Input, ctx: GuardContext): Decisio
   if (tool === "mcp__slack__file") return ctx.slack ? allow : deny("Slack files are only opened for the owner's own questions.");
   if (tool === "mcp__slack__search") return ctx.slack ? allow : deny("Slack history can only be searched for the owner's own questions.");
   if (tool.startsWith(NOTES_PREFIX)) return classifyNote(tool.slice(NOTES_PREFIX.length), input, ctx);
+  if (tool.startsWith(JIRA_PREFIX)) return classifyJira(tool.slice(JIRA_PREFIX.length), input, ctx);
   return deny(`${tool} is not available to this agent.`);
+}
+
+/** Reads stay inside the configured Jira projects. Writes need the setting, the right stage and your Approve. */
+function classifyJira(name: string, input: Input, ctx: GuardContext): Decision {
+  if (!ctx.jira.enabled) return deny("Jira is turned off.");
+  const project = name === "search" || name === "create_issue" ? str(input.project) : (keyProject(str(input.key)) ?? "");
+  if (!project || !ctx.jira.projects.includes(project)) return deny(`Only these Jira projects can be used: ${ctx.jira.projects.join(", ")}`);
+  if (name === "search" || name === "get") return allow;
+  if (name !== "create_issue" && name !== "comment" && name !== "transition") return deny(`jira ${name} is not available.`);
+  if (!ctx.jira.writes) return deny("Jira writes are turned off (jira.allow_writes). Describe it as proposed_change instead.");
+  if (ctx.stage === "check" && !ctx.noteWrites) return deny("The check stage cannot change Jira. Describe it as proposed_change instead.");
+  if (looksSecret(JSON.stringify(input))) return deny("This looks like it contains a credential. Remove it.");
+  return ask(`Jira: ${name.replaceAll("_", " ")} in ${project} (visible to everyone on that project)`, false);
 }
 
 /** The answer to any attempt to look into an env file. It is a "deny" so nothing ever opens the file. */

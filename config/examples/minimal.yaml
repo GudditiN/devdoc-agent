@@ -1,0 +1,10 @@
+# The smallest working setup: one project, your own AWS profile, no extras.
+owner: { slack_user_id: U0XXXXXXX }
+aws: { use_my_profiles: true }
+triggers: { keywords: [alex] }
+projects:
+  app:
+    repo_path: ~/code/app
+    github: acme/app
+    environments:
+      prod: { aws_profile: default, region: us-east-1 }

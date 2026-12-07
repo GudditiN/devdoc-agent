@@ -3,7 +3,7 @@
  * prints the answer, and never posts, publishes or changes anything.
  *
  *   npm run devops -- standup | today | pending | summary | status
- *   npm run devops -- ask "is myapp dev healthy?"
+ *   npm run devops -- ask "is shop dev healthy?"
  */
 import { WebClient } from "@slack/web-api";
 import { ghCli, githubToday, scanTags, slackSent } from "../activity.ts";
